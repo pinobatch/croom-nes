@@ -573,6 +573,8 @@ put1hex:
 .endproc
 .endif
 
+LF=$0A
+
 .segment "RODATA"
 .shuffle --arrays--
 texts:
@@ -586,58 +588,39 @@ texts:
   .addr endingText
  --arrays--
 openingText:
-  .byt "Once upon a time in the",$0A
-  .byt "Third Realm from the Sun,",$0A
-  .byt "a team of biochemists were",$0A
-  .byt "perfecting a truth serum.",$0A
-  .byt 34,"Pinenut",34," was intended",$0A
-  .byt "to make it harder for",$0A
-  .byt "a detainee to keep",$0A
-  .byt "a secret from police",$0A
-  .byt "and to make the physical",$0A
-  .byt "tells of deception",$0A
-  .byt "easier to spot.",$0A
-  .byt "",$0A
-  .byt "But a lab accident at",$0A
-  .byt "Hombon Pharma led to",$0A
-  .byt "the creation of a mildly",$0A
-  .byt "neurotoxic substance.",$0A
-  .byt "Lab assistants were",$0A
-  .byt "exposed to this ",34,"bad",$0A
-  .byt "batch",34," before it could",$0A
-  .byt "be properly cleaned up.",$0A
-  .byt "To make things worse, it",$0A
-  .byt "had to happen on Bring",$0A
-  .byt "Your Child to Work Day.",$0A
-  .byt "",$0A
-  .byt "The assistants and their",$0A
-  .byt "children were put in",$0A
-  .byt "quarantine until their",$0A
-  .byt "bodies eliminated the toxin.",$0A
-  .byt "It caused painful seizures",$0A
-  .byt "until they started thinking",$0A
-  .byt "of other things to get",$0A
-  .byt "their mind off the pain.",$0A
-  .byt "One of the children",$0A
-  .byt "brought out a deck of",$0A
-  .byt "Concentration cards.",$0A
-  .byt "It worked.",$0A
-  .byt "",$0A
-  .byt "The more intensely they",$0A
-  .byt "thought, the more the",$0A
-  .byt "side effects subsided.",$0A
-  .byt "Concentrating heavily would",$0A
-  .byt "reduce the concentration of",$0A
-  .byt "the toxin in brain fluid,",$0A
-  .byt "as it bound to waste",$0A
-  .byt "products from metabolism",$0A
-  .byt "in the brain.",$0A
-  .byt "",$0A
+  .byt "Once upon a time in the",LF
+  .byt "Third Realm from the Sun,",LF
+  .byt "it was Bring Your Child to",LF
+  .byt "Work Day at a drug company.",LF
+  .byt LF
+  .byt "They were testing a truth",LF
+  .byt "serum to make the signs of",LF
+  .byt "deception more obvious in",LF
+  .byt "someone under interrogation.",LF
+  .byt LF
+  .byt "One batch got contaminated,",LF
+  .byt "creating a mild neurotoxin.",LF
+  .byt "Some lab assistants and",LF
+  .byt "their children were exposed.",LF
+  .byt LF
+  .byt "While in quarantine, they",LF
+  .byt "tried desperately to get",LF
+  .byt "their mind off the pain.",LF
+  .byt LF
+  .byt "One child brought out a",LF
+  .byt "deck of Concentration cards.",LF
+  .byt "It worked.",LF
+  .byt LF
+  .byt "Intense concentration",LF
+  .byt "increased neural metabolism,",LF
+  .byt "reducing the concentration",LF
+  .byt "of the toxin in brain fluid.",LF
+  .byt LF
 instructionsText:
   .byt "Flip two cards, and if they",$0A
   .byt "match, you keep them. If",$0A
   .byt "they don't, flip them back.",$0A
-  .byt "Good luck; you'll need it!",$0A,$00
+  .byt "Good luck!",$0A,$00
 --arrays--
 .macro decbytes num
   .if num >= 10
